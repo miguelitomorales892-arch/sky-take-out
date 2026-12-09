@@ -1,0 +1,21 @@
+sky:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: localhost
+    port: 3306
+    database: sky_take_out
+    username: ${SKY_DATASOURCE_USERNAME}
+    password: ${SKY_DATASOURCE_PASSWORD}
+
+  alioss:
+    access-key-id: ${OSS_ACCESS_KEY_ID:}
+    access-key-secret: ${OSS_ACCESS_KEY_SECRET:}
+    region: cn-beijing
+    bucket-name: java-webai-happynut
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    cname: false
+
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    database: 0

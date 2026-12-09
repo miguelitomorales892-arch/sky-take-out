@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.OrderMapper">
+    <!-- 插入订单数据 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into orders (
+            number, status, user_id, address_book_id,
+            order_time, checkout_time,
+            pay_method, pay_status, amount,
+            remark, user_name, phone, address, consignee,
+            estimated_delivery_time, delivery_status,
+            pack_amount, tableware_number, tableware_status
+        ) values (
+            #{number}, #{status}, #{userId}, #{addressBookId},
+            #{orderTime}, #{checkoutTime},
+            #{payMethod}, #{payStatus}, #{amount},
+            #{remark}, #{userName}, #{phone}, #{address}, #{consignee},
+            #{estimatedDeliveryTime}, coalesce(#{deliveryStatus}, 1),
+            #{packAmount}, #{tablewareNumber}, coalesce(#{tablewareStatus}, 1)
+        )
+    </insert>
+
+    <update id="markPaidIfPending">
+        update orders
+        set status = #{order.status},
+            pay_status = #{order.payStatus},
+            pay_method = #{order.payMethod},
+            checkout_time = #{order.checkoutTime}
+        where id = #{order.id}
+          and user_id = #{order.userId}
+          and status = #{pendingStatus}
+          and pay_status = #{unpaidStatus}
+    </update>
+
+    <!-- 状态校验和写入由同一条 SQL 完成，防止接单、取消和模拟支付并发时互相覆盖。 -->
+    <update id="updateIfStatus">
+        update orders
+        <set>
+            <if test="order.cancelReason != null">
+                cancel_reason = #{order.cancelReason},
+            </if>
+            <if test="order.rejectionReason != null">
+                rejection_reason = #{order.rejectionReason},
+            </if>
+            <if test="order.cancelTime != null">
+                cancel_time = #{order.cancelTime},
+            </if>
+            <if test="order.payStatus != null">
+                pay_status = #{order.payStatus},
+            </if>
+            status = #{order.status},
+            <if test="order.deliveryTime != null">
+                delivery_time = #{order.deliveryTime},
+            </if>
+        </set>
+        where id = #{order.id} and status = #{expectedStatus}
+    </update>
+
+    <!-- 分页查询订单数据 -->
+    <select id="pageQuery" resultType="com.sky.entity.Orders">
+        select * from orders
+        <where>
+            <if test="number != null and number!=''">
+                and number like concat('%',#{number},'%')
+            </if>
+            <if test="phone != null and phone!=''">
+                and phone like concat('%',#{phone},'%')
+            </if>
+            <if test="userId != null">
+                and user_id = #{userId}
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+            <if test="beginTime != null">
+                and order_time &gt;= #{beginTime}
+            </if>
+            <if test="endTime != null">
+                and order_time &lt;= #{endTime}
+            </if>
+        </where>
+        order by order_time desc
+    </select>
+
+    <select id="getDailyTurnover" resultType="com.sky.mapper.OrderMapper$DailyTurnover">
+        select date(order_time) as date, sum(amount) as amount
+        from orders
+        where status = #{completedStatus}
+          and order_time &gt;= #{begin}
+          and order_time &lt; #{endExclusive}
+        group by date(order_time)
+    </select>
+
+    <!-- COUNT(表达式) 忽略 NULL。CASE 只给已完成订单返回 1，从而一次查询得到两种计数。 -->
+    <select id="getDailyOrderCounts" resultType="com.sky.mapper.OrderMapper$DailyOrderCount">
+        select date(order_time) as date,
+               count(*) as total_count,
+               count(case when status = #{completedStatus} then 1 end) as valid_count
+        from orders
+        where order_time &gt;= #{begin}
+          and order_time &lt; #{endExclusive}
+        group by date(order_time)
+    </select>
+
+    <!-- 订单主表提供时间和状态，明细表提供购买份数。销量相同时按商品名排序。 -->
+    <select id="getSalesTop10" resultType="com.sky.dto.GoodsSalesDTO">
+        select od.name, sum(od.number) as number
+        from order_detail od
+        join orders o on o.id = od.order_id
+        where o.status = #{completedStatus}
+          and o.order_time &gt;= #{begin}
+          and o.order_time &lt; #{endExclusive}
+        group by od.name
+        order by sum(od.number) desc, od.name asc
+        limit 10
+    </select>
+
+    <select id="getOrderOverview" resultType="com.sky.vo.OrderOverViewVO">
+        select count(case when status = #{waiting} then 1 end) as waiting_orders,
+               count(case when status = #{confirmed} then 1 end) as delivered_orders,
+               count(case when status = #{completed} then 1 end) as completed_orders,
+               count(case when status = #{cancelled} then 1 end) as cancelled_orders,
+               count(*) as all_orders
+        from orders
+        where order_time &gt;= #{begin}
+          and order_time &lt; #{endExclusive}
+    </select>
+</mapper>

@@ -1,0 +1,77 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: dev
+  main:
+    allow-circular-references: true
+  datasource:
+    druid:
+      driver-class-name: ${sky.datasource.driver-class-name}
+      url: jdbc:mysql://${sky.datasource.host}:${sky.datasource.port}/${sky.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${sky.datasource.username}
+      password: ${sky.datasource.password}
+  data:
+    redis:
+      host: ${sky.redis.host}
+      port: ${sky.redis.port}
+      database: ${sky.redis.database}
+
+springdoc:
+  packages-to-scan: com.sky.controller
+  enable-default-api-docs: false
+  group-configs:
+    - group: user
+      display-name: 客户端接口
+      paths-to-match: /user/**
+    - group: admin
+      display-name: 管理端接口
+      paths-to-match: /admin/**
+  swagger-ui:
+    path: /doc.html
+
+mybatis:
+  #mapper配置文件
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.sky.entity
+  configuration:
+    #开启驼峰命名
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com:
+      sky:
+        mapper: debug
+        service: info
+        controller: info
+
+sky:
+  shop:
+    # 配送路线的起点。部署时填写真实门店的省市区、街道和门牌号。
+    address: ${SKY_SHOP_ADDRESS:}
+  baidu:
+    # 百度地图服务端 AK 通过环境变量提供，需开通地理编码和轻量级驾车路线规划。
+    ak: ${SKY_BAIDU_AK:}
+  jwt:
+    # 设置jwt签名加密时使用的秘钥
+    admin-secret-key: ${SKY_JWT_ADMIN_SECRET_KEY:}
+    # 设置jwt过期时间
+    admin-ttl: 7200000
+    # 设置前端传递过来的令牌名称
+    admin-token-name: token
+    user-secret-key: ${SKY_JWT_USER_SECRET_KEY:}
+    user-ttl: 7200000
+    user-token-name: authentication
+  alioss:
+    region: ${OSS_REGION:}
+    bucket-name: ${OSS_BUCKET_NAME:}
+    # 留空时，SDK 根据 region 选择默认公网 Endpoint。
+    endpoint: ${OSS_ENDPOINT:}
+    cname: ${OSS_USE_CNAME:false}
+    # 可选，指定返回给前端的文件访问地址，例如 https://images.example.com。
+    url: ${OSS_PUBLIC_URL:}
+  wechat:
+    appid: ${WECHAT_APPID:}
+    secret: ${WECHAT_SECRET:}

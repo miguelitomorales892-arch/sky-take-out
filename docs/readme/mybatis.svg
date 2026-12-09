@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="115" height="24" viewBox="0 0 115 24" role="img" aria-label="MyBatis 4.0.1">
+  <defs><clipPath id="pill"><rect width="115" height="24" rx="6"/></clipPath></defs>
+  <g clip-path="url(#pill)">
+    <path d="M0 0h65v24H0z" fill="#302635"/>
+    <path d="M65 0h50v24h-50z" fill="#974730"/>
+  </g>
+  <g fill="#FFF8F0" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="11" font-weight="600">
+    <text x="32.5" y="16">MyBatis</text>
+    <text x="90" y="16">4.0.1</text>
+  </g>
+</svg>

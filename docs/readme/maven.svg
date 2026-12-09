@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="157" height="24" viewBox="0 0 157 24" role="img" aria-label="Maven Multi-module">
+  <defs><clipPath id="pill"><rect width="157" height="24" rx="6"/></clipPath></defs>
+  <g clip-path="url(#pill)">
+    <path d="M0 0h58v24H0z" fill="#302635"/>
+    <path d="M58 0h99v24h-99z" fill="#86405E"/>
+  </g>
+  <g fill="#FFF8F0" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="11" font-weight="600">
+    <text x="29" y="16">Maven</text>
+    <text x="107.5" y="16">Multi-module</text>
+  </g>
+</svg>

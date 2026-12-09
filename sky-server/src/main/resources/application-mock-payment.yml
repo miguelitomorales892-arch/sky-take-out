@@ -1,0 +1,8 @@
+# 与 dev 一起显式启用：--spring.profiles.active=dev,mock-payment。
+# 模拟支付只供本机小程序联调，服务仅监听回环地址。
+server:
+  address: 127.0.0.1
+sky:
+  shop:
+    # 仅本机联调默认使用 day09 示例门店。可用环境变量覆盖为实际门店。
+    address: ${SKY_SHOP_ADDRESS:北京市海淀区上地十街10号}

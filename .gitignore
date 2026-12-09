@@ -1,0 +1,11 @@
+**/target/
+/config/application-dev.yml
+.idea
+*.iml
+*.class
+*Test.java
+**/test/
+!/sky-server/src/test/
+!/sky-server/src/test/java/com/sky/controller/admin/CommonControllerTest.java
+!/sky-server/src/test/java/com/sky/service/impl/DeliveryRangeValidatorTest.java
+!/sky-server/src/test/java/com/sky/service/impl/OrderFlowTest.java

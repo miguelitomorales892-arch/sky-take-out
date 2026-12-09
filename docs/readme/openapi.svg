@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="99" height="24" viewBox="0 0 99 24" role="img" aria-label="OpenAPI 3">
+  <defs><clipPath id="pill"><rect width="99" height="24" rx="6"/></clipPath></defs>
+  <g clip-path="url(#pill)">
+    <path d="M0 0h69v24H0z" fill="#302635"/>
+    <path d="M69 0h30v24h-30z" fill="#546D34"/>
+  </g>
+  <g fill="#FFF8F0" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="11" font-weight="600">
+    <text x="34.5" y="16">OpenAPI</text>
+    <text x="84" y="16">3</text>
+  </g>
+</svg>

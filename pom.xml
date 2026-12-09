@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <!-- 父 POM 统一管理各模块的依赖和构建插件。本次由 Spring Boot 2.7.3 升级到 4.0.9。 -->
+    <parent>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <groupId>org.springframework.boot</groupId>
+        <version>4.0.9</version>
+    </parent>
+    <groupId>com.sky</groupId>
+    <artifactId>sky-take-out</artifactId>
+    <packaging>pom</packaging>
+    <version>1.0-SNAPSHOT</version>
+    <modules>
+        <module>sky-common</module>
+        <module>sky-pojo</module>
+        <module>sky-server</module>
+    </modules>
+    <properties>
+        <!-- 原父 POM 默认按 Java 8 编译，现显式指定 Java 21，与项目使用的 JDK 一致。
+             Lombok 用于在编译期生成访问器等代码。原先锁定 1.18.20，现由父 POM 管理为 1.18.48，
+             兼容 JDK 21 的 javac，修复原先访问 JCTree.JCImport.qualid 类型不匹配的编译错误。 -->
+        <java.version>21</java.version>
+        <!-- MyBatis Starter 负责装配 Mapper 和 SQL 会话，由 2.2.0 升到支持 Spring Boot 4 的 4.0.1。 -->
+        <mybatis.spring>4.0.1</mybatis.spring>
+        <fastjson>1.2.76</fastjson>
+        <commons.lang>2.6</commons.lang>
+        <!-- Druid 管理并复用数据库连接。原来是 druid-spring-boot-starter 1.2.1，
+             现在使用面向 Spring Boot 4 的 druid-spring-boot-4-starter 1.2.28。 -->
+        <druid>1.2.28</druid>
+        <!-- PageHelper 为 MyBatis 查询提供分页。Starter 从 1.3.0 升到 4.0.0，适配新版 MyBatis Starter。 -->
+        <pagehelper>4.0.0</pagehelper>
+        <aliyun.sdk.oss>0.6.2</aliyun.sdk.oss>
+        <!-- 接口文档由 Knife4j 3.0.2 和 Springfox 的 Swagger 2 迁至 springdoc 3.0.3 的 OpenAPI 3。 -->
+        <springdoc>3.0.3</springdoc>
+        <jjwt>0.9.1</jjwt>
+        <jaxb-api>2.3.1</jaxb-api>
+        <poi>3.16</poi>
+    </properties>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.mybatis.spring.boot</groupId>
+                <artifactId>mybatis-spring-boot-starter</artifactId>
+                <version>${mybatis.spring}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>fastjson</artifactId>
+                <version>${fastjson}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>commons-lang</groupId>
+                <artifactId>commons-lang</artifactId>
+                <version>${commons.lang}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>druid-spring-boot-4-starter</artifactId>
+                <version>${druid}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.github.pagehelper</groupId>
+                <artifactId>pagehelper-spring-boot-starter</artifactId>
+                <version>${pagehelper}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>${springdoc}</version>
+            </dependency>
+
+            <!-- 与 springdoc 3.0.3 使用的 Swagger Core 版本一致，为数据模型提供 OpenAPI 3 注解。 -->
+            <dependency>
+                <groupId>io.swagger.core.v3</groupId>
+                <artifactId>swagger-annotations-jakarta</artifactId>
+                <version>2.2.47</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt</artifactId>
+                <version>${jjwt}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.aliyun</groupId>
+                <artifactId>alibabacloud-oss-v2</artifactId>
+                <version>${aliyun.sdk.oss}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>javax.xml.bind</groupId>
+                <artifactId>jaxb-api</artifactId>
+                <version>${jaxb-api}</version>
+            </dependency>
+
+            <!-- poi -->
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi</artifactId>
+                <version>${poi}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-ooxml</artifactId>
+                <version>${poi}</version>
+            </dependency>
+            <!--微信支付-->
+            <dependency>
+                <groupId>com.github.wechatpay-apiv3</groupId>
+                <artifactId>wechatpay-apache-httpclient</artifactId>
+                <version>0.4.8</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>

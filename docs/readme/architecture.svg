@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="454" viewBox="0 0 1000 454" role="img" aria-labelledby="title description">
+  <title id="title">苍穹外卖系统架构</title>
+  <desc id="description">微信小程序经 REST /user 请求 sky-server，商家管理端经 REST /admin 请求 sky-server。服务通过 WebSocket 向商家推送来单与催单，读写 MySQL 和 Redis，并按需调用微信登录、百度地图和阿里云 OSS。</desc>
+  <style>
+    svg {
+      color-scheme: light dark;
+      --canvas: #fbf8f5;
+      --card: #fffdfa;
+      --border: #e0d8d5;
+      --ink: #2c2031;
+      --muted: #685969;
+      --request: #705b75;
+      --push: #a54437;
+      --app: #efe8f0;
+      --core: #f0e6ee;
+      --core-border: #cbb5c8;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --canvas: #221b27;
+        --card: #2d2533;
+        --border: #514355;
+        --ink: #f5eaf1;
+        --muted: #ccbbcb;
+        --request: #b9a4c0;
+        --push: #ffac93;
+        --app: #3c3044;
+        --core: #3a2b3e;
+        --core-border: #705472;
+      }
+    }
+    text {
+      font-family: system-ui, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      fill: var(--ink);
+    }
+    .canvas { fill: var(--canvas); stroke: var(--border); }
+    .card { fill: var(--card); stroke: var(--border); }
+    .app-icon { fill: var(--app); }
+    .icon { fill: none; stroke: var(--request); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .core { fill: var(--core); stroke: var(--core-border); stroke-width: 1.4; }
+    .rule { stroke: var(--border); }
+    .title { font-size: 28px; font-weight: 720; }
+    .section { font-size: 15px; font-weight: 650; fill: var(--muted); }
+    .node-title { font-size: 19px; font-weight: 680; }
+    .core-title { font-size: 33px; font-weight: 740; }
+    .core-row { font-size: 17px; font-weight: 620; }
+    .body { font-size: 15px; fill: var(--muted); }
+    .label { font-size: 14px; font-weight: 620; fill: var(--muted); }
+    .push-label { fill: var(--push); }
+    .request { fill: none; stroke: var(--request); stroke-width: 2; marker-end: url(#request-arrow); }
+    .push { fill: none; stroke: var(--push); stroke-width: 2; stroke-dasharray: 6 5; marker-end: url(#push-arrow); }
+  </style>
+  <defs>
+    <marker id="request-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0l8 4-8 4z" fill="var(--request)"/>
+    </marker>
+    <marker id="push-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0l8 4-8 4z" fill="var(--push)"/>
+    </marker>
+  </defs>
+
+  <rect class="canvas" x=".5" y=".5" width="999" height="453" rx="22"/>
+  <text class="title" x="32" y="52">系统架构</text>
+  <g aria-label="图例">
+    <path class="request" d="M655 43h31"/>
+    <text class="label" x="697" y="48">请求或读写</text>
+    <path class="push" d="M815 43h31"/>
+    <text class="label push-label" x="858" y="48">WebSocket 推送</text>
+  </g>
+  <path class="rule" d="M32 74h936"/>
+
+  <text class="section" x="32" y="107">客户端</text>
+  <text class="section" x="364" y="107">业务服务</text>
+  <text class="section" x="754" y="107">数据与外部服务</text>
+
+  <g aria-label="客户端">
+    <rect class="card" x="32" y="132" width="212" height="86" rx="13"/>
+    <rect class="app-icon" x="47" y="153" width="42" height="42" rx="11"/>
+    <path class="icon" d="M63 164h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H63a2 2 0 0 1-2-2v-16a2 2 0 0 1 2-2zm4 16h2"/>
+    <text class="node-title" x="102" y="168">微信小程序</text>
+    <text class="body" x="102" y="193">浏览 · 下单 · 催单</text>
+
+    <rect class="card" x="32" y="261" width="212" height="86" rx="13"/>
+    <rect class="app-icon" x="47" y="282" width="42" height="42" rx="11"/>
+    <path class="icon" d="M58 295h20v14H58zm10 14v5m-5 0h10"/>
+    <text class="node-title" x="102" y="297">商家管理端</text>
+    <text class="body" x="102" y="322">接单 · 配送 · 运营</text>
+  </g>
+
+  <g aria-label="业务服务">
+    <rect class="core" x="364" y="126" width="272" height="300" rx="17"/>
+    <text class="core-title" x="389" y="172">sky-server</text>
+    <text class="body" x="389" y="200">Spring Boot 4.0.9</text>
+    <path d="M389 220h222" stroke="var(--core-border)"/>
+    <rect class="card" x="389" y="240" width="222" height="44" rx="8"/>
+    <text class="core-row" x="402" y="268">REST API · JWT 鉴权</text>
+    <rect class="card" x="389" y="293" width="222" height="44" rx="8"/>
+    <text class="core-row" x="402" y="321">菜单 · 购物车 · 订单</text>
+    <rect class="card" x="389" y="346" width="222" height="44" rx="8"/>
+    <text class="core-row" x="402" y="374">工作台 · 报表 · 定时任务</text>
+  </g>
+
+  <g aria-label="数据与外部服务">
+    <rect class="card" x="754" y="126" width="214" height="114" rx="13"/>
+    <text class="node-title" x="770" y="157">MySQL</text>
+    <text class="body" x="770" y="178">业务数据与统计查询</text>
+    <path class="rule" d="M770 188h182"/>
+    <text class="node-title" x="770" y="211">Redis</text>
+    <text class="body" x="770" y="230">营业状态与菜单缓存</text>
+
+    <rect class="card" x="754" y="261" width="214" height="165" rx="13"/>
+    <text class="node-title" x="770" y="293">外部服务</text>
+    <path class="rule" d="M770 308h182"/>
+    <text class="core-row" x="770" y="331">微信</text>
+    <text class="body" x="952" y="331" text-anchor="end">小程序登录</text>
+    <text class="core-row" x="770" y="363">百度地图</text>
+    <text class="body" x="952" y="363" text-anchor="end">配送距离校验</text>
+    <text class="core-row" x="770" y="395">阿里云 OSS</text>
+    <text class="body" x="952" y="395" text-anchor="end">图片上传</text>
+  </g>
+
+  <path class="request" d="M245 175h118"/>
+  <text class="label" x="304" y="163" text-anchor="middle">REST /user</text>
+  <path class="request" d="M245 286h118"/>
+  <text class="label" x="304" y="275" text-anchor="middle">REST /admin</text>
+  <path class="push" d="M363 323H245"/>
+  <text class="label push-label" x="304" y="344" text-anchor="middle">来单与催单</text>
+  <path class="request" d="M637 183h116"/>
+  <text class="label" x="695" y="172" text-anchor="middle">读写</text>
+  <path class="request" d="M637 344h116"/>
+  <text class="label" x="695" y="333" text-anchor="middle">按需调用</text>
+</svg>
